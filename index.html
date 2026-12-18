@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NovaPay | Yönetim Paneli</title>
+<style>
+:root{--nav:#111827;--nav2:#1f2937;--blue:#2563eb;--bg:#f3f5f9;--ink:#182230;--muted:#718096;--line:#e6eaf0;--white:#fff}
+*{box-sizing:border-box}body{margin:0;font:14px/1.45 Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+.shell{display:flex;min-height:100vh}.side{width:258px;background:var(--nav);color:#dbe3ef;padding:20px 14px;flex-shrink:0}.brand{display:flex;align-items:center;gap:11px;padding:4px 9px 22px;border-bottom:1px solid #334155}.logo{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#38bdf8,#1d4ed8);display:grid;place-items:center;color:white;font-weight:900;font-size:19px}.brand b{font-size:20px;color:white;letter-spacing:.2px}.brand small{display:block;color:#94a3b8;font-size:9px;letter-spacing:1.3px;margin-top:2px}.navlabel{font-size:10px;color:#8291a7;text-transform:uppercase;letter-spacing:1.4px;padding:22px 12px 8px}.nav button{width:100%;border:0;background:transparent;color:#cbd5e1;padding:11px 12px;border-radius:9px;text-align:left;display:flex;gap:12px;align-items:center;cursor:pointer;font:inherit;margin:2px 0}.nav button:hover,.nav button.active{background:#263a59;color:white}.nav .ico{width:19px;text-align:center;color:#93c5fd;font-size:16px}.main{min-width:0;flex:1}.top{height:72px;background:white;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 30px}.crumb{font-weight:650}.right{display:flex;align-items:center;gap:18px;color:var(--muted)}.avatar{width:34px;height:34px;border-radius:50%;background:#dbeafe;color:#1d4ed8;display:grid;place-items:center;font-weight:700}.content{padding:28px 30px;max-width:1500px;margin:auto}.head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:22px}.head h1{font-size:25px;margin:0 0 5px}.sub{color:var(--muted)}.pill{background:#ecfdf5;color:#047857;border:1px solid #bbf7d0;padding:6px 10px;border-radius:30px;font-size:11px;font-weight:700}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.card{background:white;border:1px solid var(--line);border-radius:13px;padding:18px;box-shadow:0 2px 8px #0f172a05}.stat-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px}.stat-icon{width:36px;height:36px;border-radius:10px;background:#eff6ff;color:#2563eb;display:grid;place-items:center;font-size:18px}.stat-value{font-size:25px;font-weight:750;margin:13px 0 4px;letter-spacing:-.5px}.stat-foot{font-size:11px;color:#94a3b8}.columns{display:grid;grid-template-columns:1.5fr 1fr;gap:16px;margin-top:18px}.card h2{font-size:15px;margin:0 0 16px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}th{text-align:left;color:#8994a5;font-size:11px;font-weight:650;padding:11px 10px;border-bottom:1px solid var(--line)}td{padding:14px 10px;border-bottom:1px solid #f0f2f5;font-size:12px}tr:last-child td{border-bottom:0}.status{padding:5px 8px;border-radius:20px;font-size:10px;font-weight:700}.pending{background:#fff7ed;color:#c2410c}.done{background:#ecfdf5;color:#047857}.failed{background:#fef2f2;color:#b91c1c}.btn{background:var(--blue);border:0;color:white;padding:10px 14px;border-radius:8px;font-weight:650;cursor:pointer}.btn.secondary{background:#eff6ff;color:#1d4ed8}.toolbar{display:flex;gap:10px;align-items:center;margin-bottom:14px}.toolbar input,.toolbar select{border:1px solid var(--line);background:white;border-radius:8px;padding:10px 12px;color:#334155;font:inherit}.toolbar input{min-width:220px}.hidden{display:none}.notice{margin-top:18px;padding:12px 14px;background:#fffbeb;border:1px solid #fde68a;color:#92400e;border-radius:10px;font-size:12px}.empty{padding:30px;text-align:center;color:var(--muted)}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}.columns{grid-template-columns:1fr}.side{width:220px}.content{padding:22px 18px}}
+@media(max-width:650px){.shell{display:block}.side{width:100%;padding:12px}.brand{padding-bottom:12px}.nav{display:flex;overflow:auto;gap:4px}.navlabel{display:none}.nav button{white-space:nowrap;width:auto;padding:9px}.nav button .ico{display:none}.top{height:58px;padding:0 16px}.content{padding:18px 12px}.grid{gap:9px}.card{padding:13px}.stat-value{font-size:21px}.head h1{font-size:21px}.right .role{display:none}.toolbar{flex-wrap:wrap}.toolbar input{min-width:0;width:100%}}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside class="side">
+ <div class="brand"><div class="logo">N</div><div><b>NovaPay</b><small>PAYMENT MANAGEMENT</small></div></div>
+ <div class="navlabel">Ana Menü</div>
+ <nav class="nav" id="nav">
+  <button class="active" data-page="overview"><span class="ico">▦</span>Genel Bakış</button>
+  <button data-page="users"><span class="ico">♙</span>Kullanıcı Yönetimi</button>
+  <button data-page="companies"><span class="ico">▤</span>Şirket Yönetimi</button>
+  <button data-page="teams"><span class="ico">♧</span>Ekip Yönetimi</button>
+  <button data-page="wallets"><span class="ico">▣</span>Cüzdan Yönetimi</button>
+  <button data-page="banks"><span class="ico">▥</span>Banka Yönetimi</button>
+  <button data-page="deposits"><span class="ico">↓</span>Yatırım Talepleri</button>
+  <button data-page="withdrawals"><span class="ico">↑</span>Çekim Talepleri</button>
+  <button data-page="cards"><span class="ico">▱</span>Kart Yönetimi</button>
+  <button data-page="crypto"><span class="ico">₿</span>Kripto Yönetimi</button>
+  <button data-page="payments"><span class="ico">▧</span>Ödeme Yönetimi</button>
+  <button data-page="reports"><span class="ico">▥</span>Raporlar</button>
+  <button data-page="settings"><span class="ico">⚙</span>Ayarlar</button>
+ </nav>
+</aside>
+<main class="main">
+ <header class="top"><div class="crumb">NovaPay <span style="color:#9aa5b5">/</span> <span id="crumb">Genel Bakış</span></div><div class="right"><span class="role">Yönetici · Demo</span><div class="avatar">Y</div></div></header>
+ <section class="content">
+  <div class="head"><div><h1 id="title">Genel Bakış</h1><div class="sub" id="desc">NovaPay yönetim merkezine hoş geldiniz.</div></div><span class="pill">● DEMO MODU</span></div>
+  <div id="overview">
+   <div class="grid">
+    <div class="card"><div class="stat-top"><span>Toplam Kullanıcı</span><span class="stat-icon">♙</span></div><div class="stat-value">1.250</div><div class="stat-foot">Örnek gösterge · canlı veri değil</div></div>
+    <div class="card"><div class="stat-top"><span>Toplam İşlem</span><span class="stat-icon">⇄</span></div><div class="stat-value">8.420</div><div class="stat-foot">Örnek gösterge · canlı veri değil</div></div>
+    <div class="card"><div class="stat-top"><span>Bekleyen Yatırım</span><span class="stat-icon">↓</span></div><div class="stat-value">126</div><div class="stat-foot">İnceleme bekleyen demo talep</div></div>
+    <div class="card"><div class="stat-top"><span>Bekleyen Çekim</span><span class="stat-icon">↑</span></div><div class="stat-value">48</div><div class="stat-foot">İnceleme bekleyen demo talep</div></div>
+   </div>
+   <div class="columns">
+    <div class="card"><h2>Son İşlemler</h2><div class="table-wrap"><table><thead><tr><th>İŞLEM NO</th><th>İŞLEM TÜRÜ</th><th>TUTAR</th><th>DURUM</th></tr></thead><tbody>
+     <tr><td>NP-10024</td><td>Banka yatırımı</td><td>₺ 9.000,00</td><td><span class="status pending">Beklemede</span></td></tr>
+     <tr><td>NP-10023</td><td>Para çekme</td><td>₺ 2.500,00</td><td><span class="status done">Tamamlandı</span></td></tr>
+     <tr><td>NP-10022</td><td>Cüzdan transferi</td><td>₺ 750,00</td><td><span class="status done">Tamamlandı</span></td></tr>
+     <tr><td>NP-10021</td><td>Banka yatırımı</td><td>₺ 1.200,00</td><td><span class="status failed">Reddedildi</span></td></tr>
+    </tbody></table></div></div>
+    <div class="card"><h2>Hızlı Erişim</h2><div class="toolbar"><button class="btn secondary" onclick="go('deposits')">Yatırım Talepleri</button></div><div class="toolbar"><button class="btn secondary" onclick="go('withdrawals')">Çekim Talepleri</button></div><div class="toolbar"><button class="btn secondary" onclick="go('users')">Kullanıcı Yönetimi</button></div><div class="notice">Bu arayüz yalnızca tasarım ve iş akışı demosudur. Gerçek para, banka bağlantısı veya ödeme onayı içermez.</div></div>
+   </div>
+  </div>
+  <div id="generic" class="card hidden"><div class="toolbar"><input id="search" placeholder="Tabloda ara..." oninput="filterRows()"><select id="filter" onchange="filterRows()"><option value="">Tüm kayıtlar</option><option>Beklemede</option><option>Tamamlandı</option><option>Reddedildi</option></select><button class="btn" onclick="demoAction()">+ Yeni kayıt (Demo)</button></div><div class="table-wrap"><table><thead><tr><th>KAYIT NO</th><th>AD / AÇIKLAMA</th><th>TÜR</th><th>TUTAR</th><th>DURUM</th></tr></thead><tbody id="rows"></tbody></table></div><div class="empty" id="empty" style="display:none">Kayıt bulunamadı.</div></div>
+ </section>
+</main>
+</div>
+<script>
+const labels={overview:"Genel Bakış",users:"Kullanıcı Yönetimi",companies:"Şirket Yönetimi",teams:"Ekip Yönetimi",wallets:"Cüzdan Yönetimi",banks:"Banka Yönetimi",deposits:"Yatırım Talepleri",withdrawals:"Çekim Talepleri",cards:"Kart Yönetimi",crypto:"Kripto Yönetimi",payments:"Ödeme Yönetimi",reports:"Raporlar",settings:"Ayarlar"};
+const sample=[
+ ["NP-10024","Mehmet Demir","Banka yatırımı","₺ 9.000,00","Beklemede"],
+ ["NP-10023","Ayşe Kaya","Para çekme","₺ 2.500,00","Tamamlandı"],
+ ["NP-10022","Ali Yılmaz","Cüzdan transferi","₺ 750,00","Tamamlandı"],
+ ["NP-10021","Demo kullanıcı","Banka yatırımı","₺ 1.200,00","Reddedildi"]
+];
+let current="overview";
+function go(page){current=page;document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));document.getElementById("crumb").textContent=labels[page];document.getElementById("title").textContent=labels[page];document.getElementById("desc").textContent=page==="overview"?"NovaPay yönetim merkezine hoş geldiniz.":labels[page]+" · örnek kayıtlar ve arayüz önizlemesi";document.getElementById("overview").classList.toggle("hidden",page!=="overview");document.getElementById("generic").classList.toggle("hidden",page==="overview");if(page!=="overview"){document.getElementById("rows").innerHTML=sample.map(r=>`<tr>${r.map((v,i)=>`<td>${i===4?`<span class="status ${v==="Tamamlandı"?"done":v==="Beklemede"?"pending":"failed"}">${v}</span>`:v}</td>`).join("")}</tr>`).join("");filterRows()}}
+document.getElementById("nav").addEventListener("click",e=>{const b=e.target.closest("button[data-page]");if(b)go(b.dataset.page)});
+function filterRows(){const q=(document.getElementById("search")?.value||"").toLowerCase(),f=document.getElementById("filter")?.value||"";let n=0;document.querySelectorAll("#rows tr").forEach(tr=>{const ok=tr.innerText.toLowerCase().includes(q)&&(!f||tr.innerText.includes(f));tr.style.display=ok?"":"none";if(ok)n++});document.getElementById("empty").style.display=n?"none":"block"}
+function demoAction(){alert("Bu sürüm yalnızca arayüz demosudur. Gerçek kayıt oluşturma özelliği henüz etkin değil.")}
+</script>
+</body></html>
